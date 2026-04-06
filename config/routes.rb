@@ -11,10 +11,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  Rails.application.routes.draw do
-    get "/auth/:provider/callback", to: "sessions#create"
-    delete "/logout", to: "sessions#destroy"
+  get "/auth/:provider/callback", to: "sessions#create"
+  delete "/logout", to: "sessions#destroy"
 
-    root "home#index"
-  end
+  root "home#index"
 end
