@@ -1,0 +1,7 @@
+<%= link_to "Google 로그인", "/auth/google_oauth2" %>
+<br><br>
+<%= button_to "네이버 로그인", "/auth/naver", method: :post, data: { turbo: false } %>
+<br><br>
+<%= current_user %>
+<br><br>
+<%= button_to "로그아웃", "/logout", method: "delete" %>
