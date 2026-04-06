@@ -11,12 +11,6 @@ module OmniAuth
         token_url: "/oauth2.0/token"
       }
 
-      option :authorize_options, [ :scope, :state ]
-
-      # def authorize_params
-      #   super.tap { |params| params[:redirect_uri] = callback_url }
-      # end
-
       uid { raw_info["id"] }
 
       info do
@@ -24,6 +18,10 @@ module OmniAuth
           name: raw_info["name"],
           email: raw_info["email"]
         }
+      end
+
+      def authorize_params
+        super.tap { |params| params[:redirect_uri] = callback_url }
       end
 
       def raw_info
